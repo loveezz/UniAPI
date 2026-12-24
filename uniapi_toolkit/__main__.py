@@ -33,7 +33,7 @@ def main() -> None:
         description="UniAPI Toolkit · создайте проект через uniapi init PATH, затем выполните uniapi validate в его каталоге.",
     )
     parser.add_argument(
-        "--version", action="version", version=version("uniapi-toolkit")
+        "--version", action="version", version=version("uniapi-framework")
     )
     commands = parser.add_subparsers(dest="command")
     commands.add_parser("init", help="Создать новый проект").add_argument(

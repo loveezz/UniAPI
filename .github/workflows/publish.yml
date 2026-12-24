@@ -41,6 +41,7 @@ jobs:
       - name: Test installed CLI outside the checkout
         working-directory: ${{ runner.temp }}
         run: |
+          uniapi --version
           uniapi init demo
           cd demo
           uniapi validate
@@ -58,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/uniapi-toolkit/
+      url: https://pypi.org/project/uniapi-framework/
     permissions:
       id-token: write
     steps:

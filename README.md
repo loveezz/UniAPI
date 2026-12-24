@@ -5,7 +5,7 @@
 ## Установка из PyPI
 
 ```sh
-python -m pip install uniapi-toolkit
+python -m pip install uniapi-framework
 uniapi init my_project
 cd my_project
 uniapi validate
