@@ -1,0 +1,31 @@
+"""Таблица {{ e.table_name }}. Ключ {{ e.pk }} простой, поэтому частичных зависимостей нет.
+{% for f in e.fields if f.foreign_key %}{{ f.name }} ссылается на {{ f.foreign_key }}. Атрибуты связанной записи хранятся отдельно.
+{% endfor %}Для 3НФ при добавлении полей проверяйте зависимости между неключевыми атрибутами.
+"""
+from datetime import datetime, date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+import sqlalchemy as sa
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from app.models.base import Base
+{% if targets %}if TYPE_CHECKING:
+{% for t in targets %}    from app.models.{{ t.name }} import {{ t.class_name }}
+{% endfor %}{% endif %}
+
+class {{ e.class_name }}(Base):
+    {{ e.label|py }}
+    __tablename__ = "{{ e.table_name }}"
+{% if checks %}
+    __table_args__=(
+{% for f in checks %}        sa.CheckConstraint({{ f.check|py }},name="ck_{{ e.name }}_{{ f.name }}"),
+{% endfor %}    )
+{% endif %}
+{% for f in e.fields %}    {{ f.name }}: Mapped[{{ f.annotation }}] = mapped_column({{ f.arguments }})
+{% endfor %}
+{% for k,r in e.links.items() %}
+    {{ k }}: Mapped[{% if r.many %}list["{{ r.target }}"]{% else %}"{{ r.target }}{% if r.optional %} | None{% endif %}"{% endif %}] = relationship(
+        "{{ r.target }}",back_populates="{{ r.back }}",uselist={{ r.many }},
+        {% if r.secondary %}secondary="{{ r.secondary }}"{% else %}foreign_keys="{{ r.fk }}"{% endif %})
+{% endfor %}
+    def __repr__(self)->str:
+        return f"<{{ e.class_name }}({{ e.pk }}={self.{{ e.pk }}}{% if e.display_field!=e.pk %}, {{ e.display_field }}={self.{{ e.display_field }}!r}{% endif %})>"

@@ -1,0 +1,83 @@
+project:
+  name: Магазин
+  description: Управление каталогом и учётными записями
+  base_url: /api
+crud: [read, create, update, delete]
+generation:
+  frontend: true
+  readme: true
+  git: true
+  er_diagram: true
+  auth_flowchart: true
+  tests: true
+theme:
+  primary_color: "#4F46E5"
+  secondary_color: "#62697c"
+  font_family: "Inter, Segoe UI, sans-serif"
+  font_size_base: 16px
+  border_radius: 8px
+entities:
+  - name: category
+    label: Категория
+    label_plural: Категории
+    table_name: categories
+    display_field: name
+    fields:
+      - &id {name: id, type: integer, primary_key: true, autoincrement: true}
+      - {name: name, type: string(100), label: Название, unique: true}
+      - {name: description, type: text, nullable: true, label: Описание}
+      - &created {name: created_at, type: datetime, default: now, label: Создано}
+    relationships:
+      - {type: one_to_many, target: product, back_populates: category, foreign_key: category_id}
+    ui:
+      list_display: [id, name, description]
+      list_filters: [name]
+      search_fields: [name, description]
+      sort_fields: [name, created_at]
+  - name: product
+    label: Товар
+    label_plural: Товары
+    table_name: products
+    display_field: name
+    fields:
+      - *id
+      - {name: name, type: string(200), label: Название}
+      - {name: price, type: "decimal(10,2)", check: "price > 0", label: Цена}
+      - {name: status, type: enum, enum_values: [active, inactive, archived], default: active, label: Статус}
+      - {name: category_id, type: integer, foreign_key: categories.id, label: Категория}
+      - *created
+    relationships:
+      - {type: many_to_one, target: category, back_populates: products}
+    ui:
+      list_display: [id, name, price, status, category_id]
+      list_filters: [status, category_id]
+      search_fields: [name]
+      sort_fields: [name, price, created_at]
+  - name: user
+    label: Пользователь
+    label_plural: Пользователи
+    table_name: users
+    display_field: username
+    is_auth_entity: true
+    fields:
+      - *id
+      - {name: username, type: string(50), unique: true, label: Имя}
+      - {name: email, type: string(120), unique: true, label: Почта}
+      - {name: hashed_password, type: string(255), hidden: true}
+      - {name: role, type: enum, enum_values: [admin, user, moderator], default: user, label: Роль}
+      - {name: is_active, type: boolean, default: true, label: Активен}
+      - *created
+auth:
+  enabled: true
+  registration: true
+  entity: user
+  login_field: email
+  password_field: hashed_password
+  roles: [admin, user, moderator]
+  permissions:
+    admin: ["*"]
+    user: [read, create_own]
+    moderator: [read, create, update, delete_own]
+import: {supported_formats: [csv, json, xlsx], batch_size: 1000, error_report: true}
+backup: {directory: backups, format: sql, auto_backup_on_migrate: false}
+er_diagram: {format: [mermaid, dot, png, svg], output_dir: docs}

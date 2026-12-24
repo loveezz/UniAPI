@@ -1,0 +1,44 @@
+# {{ d.project.name }}
+
+{{ d.project.description }}
+
+Python 3.11+, FastAPI, SQLAlchemy 2, Pydantic 2, Alembic{% if d.generation.frontend %} и Jinja2{% endif %}. По умолчанию используется SQLite. Для PostgreSQL укажите в .env адрес вида `postgresql+asyncpg://user:password@localhost/{{ slug }}`.
+
+## Локальный запуск
+
+Из корня проекта в активированном виртуальном окружении выполните
+
+```sh
+python -m pip install -r requirements.txt
+python -c "from pathlib import Path; p=Path('.env'); p.exists() or p.write_bytes(Path('.env.example').read_bytes())"
+alembic upgrade head
+python -m app.services.samples
+uvicorn app.main:app --reload
+```
+
+{% if d.generation.frontend %}[Приложение](http://127.0.0.1:8000/) · {% endif %}[Swagger UI](http://127.0.0.1:8000/docs){% if d.generation.er_diagram %} · [ER-диаграмма](docs/er_diagram.mmd){% endif %}
+
+{% if d.auth.enabled %}
+При первом заполнении пустой таблицы аккаунтов команда samples выводит логин и случайный пароль. Используйте эту учётную запись для первого входа. Для постоянных сессий задайте SECRET_KEY длиной от 32 символов в .env. Для HTTPS включите COOKIE_SECURE=true.
+
+{% if d.auth.registration %}Регистрация через POST `{{ d.project.base_url }}/auth/register`. {% else %}Публичная регистрация отключена. {% endif %}Вход через POST `{{ d.project.base_url }}/auth/login`. Поля входа — {{ d.auth.login_field }} и password. Для API передайте токен как Bearer. Обновление через POST `{{ d.project.base_url }}/auth/refresh` использует HttpOnly cookie. Роли — {{ d.auth.roles|join(', ') }}.{% if d.generation.auth_flowchart %} [Схема входа](docs/auth_flowchart.mmd).{% endif %}
+{% else %}Авторизация отключена. Запускайте приложение в доверенной сети.
+{% endif %}
+## Таблицы и API
+
+| Таблица | Назначение | Путь | Операции |
+| --- | --- | --- | --- |
+{% for e in d.entities %}| {{ e.table_name }} | {{ e.label_plural }} | {% if e.crud %}`{{ d.project.base_url }}/{{ e.table_name }}/`{% else %}—{% endif %} | {{ e.crud|join(', ') or 'ORM' }} |
+{% endfor %}{% for k in d.joins %}| {{ k }} | Связь между таблицами | — | ORM |
+{% endfor %}
+Для list доступен GET с параметрами skip, limit, q и sort. Для detail используется GET по ключу. Разрешённые операции записи указаны в таблице и Swagger.
+
+В `app/models` находятся модели, в `app/schemas` схемы запросов и ответов. После изменения схемы данных создайте ревизию командой `alembic revision --autogenerate -m change`, проверьте её и выполните `alembic upgrade head`. Для сохранения 3НФ выносите справочные атрибуты в связанные таблицы.
+
+## Обслуживание
+
+Импорт поддерживает {{ d['import'].supported_formats|join(', ') }}. Вызовите `await import_data(path, entity_name, db)` из `app.services.import_service` внутри `async with async_session.begin() as db`. Имя первой сущности — `{{ d.entities[0].name }}`. Заголовки должны соответствовать схеме создания. Для резервных копий используйте create_backup и restore_backup из `app.utils.backup`. Перед восстановлением остановите приложение.
+
+{% if d.generation.tests %}Для тестов и проверки стиля установите `python -m pip install -r requirements-dev.txt` и запустите `pytest -q`, `black --check .`, `ruff check .`. Тесты используют отдельную SQLite.
+{% else %}Для проверки стиля установите `python -m pip install -r requirements-dev.txt` и запустите `black --check .` и `ruff check .`.
+{% endif %}

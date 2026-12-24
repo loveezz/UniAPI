@@ -1,0 +1,14 @@
+.venv/
+.env
+*.db*
+*.log
+__pycache__/
+.*cache/
+backups/*
+!.gitkeep
+.pgtest/
+/my_shop_project/
+/dist/
+/build/
+*.egg-info/
+*.pypirc

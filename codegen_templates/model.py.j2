@@ -1,0 +1,23 @@
+"""Таблица {{ e.table_name }}. Простой ключ {{ e.pk }} исключает частичные зависимости.
+Для 3НФ зависимости между неключевыми полями проверяет автор домена.
+{% for f in e.fields if f.foreign_key %}{{ f.name }} → {{ f.foreign_key }} хранит ссылку без дублирования атрибутов.
+{% endfor %}"""
+{% if e.fields|selectattr("check")|list %}from sqlalchemy import CheckConstraint{% endif %}
+from app.models.base import Base
+from app.models.types import column
+from generated import entities
+{% if e.links %}from sqlalchemy.orm import relationship{% endif %}
+_spec=entities["{{ e.name }}"]
+
+class {{ e.class_name }}(Base):
+    """Запись {{ e.table_name }}."""
+    __tablename__="{{ e.table_name }}"
+    __table_args__=(
+{% for f in e.fields if f.check %}CheckConstraint(_spec["columns"]["{{ f.name }}"]["check"],name="ck_{{ e.name }}_{{ f.name }}"),
+{% endfor %})
+{% for f in e.fields %}
+    {{ f.name }}=column(_spec,"{{ f.name }}")
+{% endfor %}
+{% for name,r in e.links.items() %}
+    {{ name }}=relationship("{{ r.target }}",back_populates="{{ r.back }}",uselist={{ r.many }},{% if r.secondary %}secondary="{{ r.secondary }}"{% else %}foreign_keys="{{ r.fk }}"{% endif %})
+{% endfor %}

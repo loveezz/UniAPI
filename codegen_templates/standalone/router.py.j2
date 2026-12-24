@@ -1,0 +1,46 @@
+{{ ('API · ' ~ e.label_plural)|py }}
+from typing import Any
+from fastapi import APIRouter,Depends,Query,Request
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.database import get_db
+from app.dependencies import get_current_user
+from app.services import {{ e.name }}_service as service
+from app.services.crud import listing
+from app.schemas.{{ e.name }} import {{ c }}Create, {{ c }}Update, {{ c }}Response, {{ c }}List
+
+router=APIRouter(prefix="/{{ e.table_name }}",tags=[{{ e.label_plural|py }}])
+{% if 'list' in e.crud %}
+@router.get("/",response_model={{ c }}List,summary={{ ('Список · ' ~ e.label_plural)|py }})
+async def list_{{ e.table_name }}(request:Request,skip:int=Query(0,ge=0),limit:int=Query(20,ge=1,le=200),
+    q:str=Query("",description="Поиск"),sort:str=Query("",description="Минус перед полем задаёт убывание"),
+{% for k in e.ui.list_filters %}    filter_{{ k }}:str|None=Query(None,alias="{{ k }}",description={{ e.columns[k].label|py }}),
+{% endfor %}db:AsyncSession=Depends(get_db),user:Any=Depends(get_current_user))->{{ c }}List:
+    """Фильтры и сортировка применяются до разбиения на страницы."""
+    result=await listing(db,service.resource,user,request.query_params,skip,limit,q,sort)
+    return {{ c }}List.model_validate(result)
+{% endif %}
+{% if 'detail' in e.crud %}
+@router.get("/{item_id}",response_model={{ c }}Response)
+async def get_{{ e.name }}(item_id:int,db:AsyncSession=Depends(get_db),user:Any=Depends(get_current_user))->{{ c }}Response:
+    """Вернуть запись по ключу или 404."""
+    return {{ c }}Response.model_validate(await service.get(db,item_id,user))
+{% endif %}
+{% if 'create' in e.crud %}
+@router.post("/",response_model={{ c }}Response,status_code=201)
+async def create_{{ e.name }}(item:{{ c }}Create,db:AsyncSession=Depends(get_db),user:Any=Depends(get_current_user))->{{ c }}Response:
+    """Создать запись."""
+    return {{ c }}Response.model_validate(await service.create(db,item,user))
+{% endif %}
+{% if 'update' in e.crud %}
+@router.put("/{item_id}",response_model={{ c }}Response)
+async def update_{{ e.name }}(item_id:int,item:{{ c }}Update,db:AsyncSession=Depends(get_db),user:Any=Depends(get_current_user))->{{ c }}Response:
+    """Сохранить изменения."""
+    return {{ c }}Response.model_validate(await service.update(db,item_id,item,user))
+{% endif %}
+{% if 'delete' in e.crud %}
+@router.delete("/{item_id}",status_code=204)
+async def delete_{{ e.name }}(item_id:int,db:AsyncSession=Depends(get_db),user:Any=Depends(get_current_user))->None:
+    """Удалить запись после проверки прав."""
+    await db.delete(await service.get(db,item_id,user,"delete"))
+    await db.flush()
+{% endif %}

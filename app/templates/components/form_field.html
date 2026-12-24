@@ -1,0 +1,15 @@
+{% for f in e.fields if not f.primary_key and not f.hidden and not (hide_owner and f.name==e.owner_field) and not (guest and f.name in ['is_active','role']) %}
+{% set k=f.name %}{% set v=row[k] if row else f.default %}{% set required=not f.nullable and f.default==none %}
+{% if f.default!='now' %}
+{% if f.type=='datetime' and row and v %}{% set v=v.isoformat(timespec='milliseconds') %}{% endif %}
+<label>{{ f.label }}{{ ' *' if required }}
+{% if f.enum_values or k in options|default({}) or f.type=='boolean' %}
+<select name="{{ k }}" data-kind="{{ f.type }}" {{ 'required' if required }}>
+{% if f.nullable or v==none %}<option value="">—</option>{% endif %}
+{% if f.type=='boolean' %}<option value="true" {{ 'selected' if v==true }}>Да</option><option value="false" {{ 'selected' if v==false }}>Нет</option>
+{% else %}{% for val in (options|default({})).get(k,f.enum_values) %}<option value="{{ val }}" {{ 'selected' if val==v }}>{{ (options|default({})).get(k,{}).get(val,val) }}</option>{% endfor %}{% endif %}
+</select>
+{% elif f.type in ['json','text'] %}<textarea name="{{ k }}" data-kind="{{ f.type }}" {{ 'required' if required }}>{{ (v|tojson if f.type=='json' else v) if v!=none else '' }}</textarea>
+{% else %}<input name="{{ k }}" type="{{ 'datetime-local' if f.type=='datetime' else 'date' if f.type=='date' else 'text' }}" step="any" value="{{ v if v!=none else '' }}" {{ 'required' if required }}>{% endif %}
+</label>{% endif %}{% endfor %}
+{% if e.is_auth_entity %}<label>Пароль {{ '(оставьте пустым, чтобы сохранить)' if row }}<input type="password" minlength="8" name="password" autocomplete="new-password" {{ 'required' if not row }}></label>{% endif %}

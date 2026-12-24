@@ -1,0 +1,3 @@
+<div class="pager"><span>{{ skip+1 if items else 0 }}–{{ skip+items|length }} из {{ total }}</span>
+{% if skip %}<a href="{{ request.url.include_query_params(skip=[0,skip-limit]|max) }}">← Назад</a>{% endif %}
+{% if skip+limit<total %}<a href="{{ request.url.include_query_params(skip=skip+limit) }}">Далее →</a>{% endif %}</div>

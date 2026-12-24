@@ -1,0 +1,5 @@
+{% set back=base if allowed(user,e,'list') else '/' %}
+<a href="{{ back }}">← {{ e.label_plural if back==base else 'Обзор' }}</a>
+<h1>{{ 'Изменить' if row else 'Добавить' }} · {{ e.label }}</h1>
+<form class="panel editor" data-url="/{{ e.table_name }}/{{ row[e.pk] if row else '' }}" data-method="{{ 'PUT' if row else 'POST' }}" data-next="{{ back }}">
+{% include "components/form_field.html" %}<button>Сохранить</button></form>

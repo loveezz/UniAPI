@@ -1,0 +1,13 @@
+from pydantic import BaseModel
+from app.models.types import schema
+from generated import entities
+_spec=entities["{{ e.name }}"]
+{% for mode in ["Create","Update","Response"] %}
+{{ e.class_name }}{{ mode }}=schema(_spec,"{{ mode }}")
+{% endfor %}
+class {{ e.class_name }}List(BaseModel):
+    """Страница результатов."""
+    items:list[{{ e.class_name }}Response]
+    total:int
+    skip:int
+    limit:int

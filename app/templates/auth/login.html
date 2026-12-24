@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<form class="panel editor" data-url="/auth/login" data-next="/">
+<div class="brand"><span class="logo">U</span>{{ d.project.name }}</div>
+<h1>Вход</h1><label>{{ e.columns[d.auth.login_field].label }}<input name="{{ d.auth.login_field }}" autocomplete="username" required autofocus></label>
+<label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+<button>Войти</button>{% if d.auth.registration %}<a href="/register">Создать аккаунт →</a>{% endif %}</form>{% endblock %}

@@ -1,0 +1,5 @@
+from tests.helpers import exercise
+
+def test_{{ e.name }}_crud(client):
+    """Проверка всех операций для {{ e.table_name }}."""
+    exercise(client,"{{ e.name }}")

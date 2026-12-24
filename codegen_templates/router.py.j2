@@ -1,0 +1,5 @@
+from app.services.crud import build_router
+from generated import entities
+from generated.schemas.{{ e.name }} import {{ e.class_name }}Create, {{ e.class_name }}Update, {{ e.class_name }}Response, {{ e.class_name }}List
+
+router=build_router(entities["{{ e.name }}"],{{ e.class_name }}Create,{{ e.class_name }}Update,{{ e.class_name }}Response,{{ e.class_name }}List)

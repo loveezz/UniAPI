@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<form class="panel editor" data-url="/auth/register" data-next="/login">
+<h1>Регистрация</h1>{% include 'components/form_field.html' %}
+<button>Зарегистрироваться</button><a href="/login">← Войти</a></form>{% endblock %}

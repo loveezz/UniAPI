@@ -1,0 +1,3 @@
+:root {
+{% for key,value in d.theme.items() %}  --{{ key|replace('_','-') }}: {{ value }};
+{% endfor %}}

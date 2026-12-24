@@ -1,0 +1,18 @@
+from datetime import date, datetime
+from decimal import Decimal
+from typing import Literal
+from pydantic import BaseModel, ConfigDict, Field
+
+{% for mode,lines in schemas.items() %}
+class {{ e.class_name }}{{ mode }}(BaseModel):
+    {{ (e.label ~ ' · ' ~ mode)|py }}
+    model_config=ConfigDict(extra="forbid",from_attributes=True,allow_inf_nan=False)
+{% for line in lines %}    {{ line }}
+{% endfor %}
+{% endfor %}
+class {{ e.class_name }}List(BaseModel):
+    """Результаты поиска и границы текущей страницы."""
+    items:list[{{ e.class_name }}Response]
+    total:int
+    skip:int
+    limit:int

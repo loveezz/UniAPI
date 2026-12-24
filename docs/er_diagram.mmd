@@ -1,0 +1,26 @@
+erDiagram
+    categories {
+        integer id PK
+        string name UK
+        text description
+        datetime created_at
+    }
+    products {
+        integer id PK
+        string name
+        decimal price
+        enum status
+        integer category_id FK
+        datetime created_at
+    }
+    users {
+        integer id PK
+        string username UK
+        string email UK
+        string hashed_password
+        enum role
+        boolean is_active
+        datetime created_at
+    }
+    categories ||--o{ products : "category_id"
+

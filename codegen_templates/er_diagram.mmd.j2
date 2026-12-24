@@ -1,0 +1,6 @@
+erDiagram
+{% for table,rows in tables.items() %}    {{ table }} {
+{% for row in rows %}        {{ row }}
+{% endfor %}    }
+{% endfor %}{% for src,dst,key,card in edges %}    {{ src }} {{ card }} {{ dst }} : "{{ key }}"
+{% endfor %}

@@ -1,0 +1,14 @@
+{% if d.joins %}import sqlalchemy as sa
+from app.models.base import Base
+{% endif %}
+from typing import Any
+{% for e in d.entities %}from .{{ e.name }} import {{ e.class_name }}
+{% endfor %}
+models:dict[str,Any]={
+{% for e in d.entities %}"{{ e.name }}":{{ e.class_name }},
+{% endfor %}}
+{% for table,names in d.joins.items() %}
+{{ table }}=sa.Table("{{ table }}",Base.metadata,
+{% for n in names %}sa.Column("{{ n }}_id",sa.ForeignKey("{{ by[n].table_name }}.{{ by[n].pk }}",ondelete="CASCADE"),primary_key=True),
+{% endfor %})
+{% endfor %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<small>UniAPI / {{ d.project.name }}</small>
+<h1>Обзор</h1><p>{{ d.project.description }}</p>
+<div class="cards">{% for item in menu %}
+<a class="card" href="/ui/{{ item.table_name }}{{ '' if allowed(user,item,'list') else '/new' }}"><b>{{ item.label_plural }}</b><span>↗</span><strong>{{ counts.get(item.name,'＋') }}</strong><code>{{ item.table_name }}</code></a>
+{% else %}Нет доступных таблиц{% endfor %}</div>
+{% endblock %}

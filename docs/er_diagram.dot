@@ -1,0 +1,7 @@
+digraph ER {
+node [shape=box];
+"categories" [label="categories\ninteger id PK\nstring name UK\ntext description\ndatetime created_at"];
+"products" [label="products\ninteger id PK\nstring name\ndecimal price\nenum status\ninteger category_id FK\ndatetime created_at"];
+"users" [label="users\ninteger id PK\nstring username UK\nstring email UK\nstring hashed_password\nenum role\nboolean is_active\ndatetime created_at"];
+"categories" -> "products" [label="category_id ||--o{"];
+}

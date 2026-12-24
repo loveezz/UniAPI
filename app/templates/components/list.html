@@ -1,0 +1,15 @@
+<small>{{ d.project.name }} / Таблицы</small>
+<header><h1>{{ e.label_plural }} <sup>{{ total }}</sup></h1>{% if allowed(user,e,'create') %}<a class="button" href="{{ base }}/new">＋ Добавить</a>{% endif %}</header>
+<form class="filters">
+{% if e.ui.search_fields %}<input name="q" placeholder="Поиск…" value="{{ request.query_params.get('q','') }}">{% endif %}
+{% for k in e.ui.list_filters %}{% set f=e.columns[k] %}{% set v=request.query_params.get(k,'') %}
+{% if f.enum_values or k in options %}<select name="{{ k }}"><option value="">{{ f.label }} · Все</option>
+{% for val in options.get(k,f.enum_values) %}<option value="{{ val }}" {{ 'selected' if val|string==v }}>{{ options.get(k,{}).get(val,val) }}</option>{% endfor %}</select>
+{% else %}<input name="{{ k }}" placeholder="{{ f.label }}" value="{{ v }}">{% endif %}{% endfor %}
+<select name="sort"><option value="">По умолчанию</option>{% for k in e.ui.sort_fields %}{% for sign in ['','-'] %}
+<option value="{{ sign+k }}" {{ 'selected' if request.query_params.get('sort')==sign+k }}>{{ e.columns[k].label }} {{ '↓' if sign else '↑' }}</option>
+{% endfor %}{% endfor %}</select><button>Применить</button><a href="{{ base }}">Сбросить</a></form>
+<div class="panel scroll"><table><thead><tr>{% for k in e.ui.list_display %}<th>{{ e.columns[k].label }}</th>{% endfor %}<th></th></tr></thead>
+<tbody>{% for item in items %}<tr>{% for k in e.ui.list_display %}<td>{% set val=item[k] %}{% if k==e.display_field and allowed(user,e,'detail',item) %}<a href="{{ base }}/{{ item[e.pk] }}">{{ val }}</a>{% else %}{{ options.get(k,{}).get(val,val) if val!=none else '—' }}{% endif %}</td>{% endfor %}<td>{% if allowed(user,e,'detail',item) %}<a href="{{ base }}/{{ item[e.pk] }}">Открыть →</a>{% elif allowed(user,e,'delete',item) %}<button class="danger" data-delete="/{{ e.table_name }}/{{ item[e.pk] }}" data-next="{{ base }}">Удалить</button>{% endif %}</td></tr>
+{% else %}<tr><td colspan="{{ e.ui.list_display|length+1 }}">Записей нет</td></tr>{% endfor %}</tbody></table>
+{% include "components/pagination.html" %}</div>

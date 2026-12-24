@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if e %}{{ e.label_plural }} · {% endif %}{{ d.project.name }}</title>
+<link rel="stylesheet" href="/theme/theme.css"><link rel="stylesheet" href="/static/css/style.css">
+<script defer src="/static/js/main.js"></script></head>
+<body data-api="{{ d.project.base_url }}" class="{{ 'guest' if guest else '' }}">
+{% if not guest %}{% include 'components/navbar.html' %}{% endif %}
+<main>{% include 'components/flash_messages.html' %}{% block content %}{% endblock %}</main>
+</body></html>

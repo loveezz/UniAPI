@@ -1,0 +1,112 @@
+{
+  "project": {
+    "name": "Библиотека",
+    "base_url": "/v1"
+  },
+  "entities": [
+    {
+      "name": "author",
+      "label": "Автор",
+      "table_name": "authors",
+      "display_field": "title",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "string(100)"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "name": "book",
+      "label": "Книга",
+      "table_name": "books",
+      "display_field": "title",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "string(100)"
+        },
+        {
+          "name": "published",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "info",
+          "type": "json",
+          "nullable": true
+        },
+        {
+          "name": "rating",
+          "type": "float",
+          "nullable": true
+        }
+      ],
+      "relationships": [
+        {
+          "type": "many_to_one",
+          "target": "author",
+          "back_populates": "books"
+        },
+        {
+          "type": "many_to_many",
+          "target": "tag",
+          "back_populates": "books"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "label": "Метка",
+      "table_name": "tags",
+      "display_field": "title",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "string(100)"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "name": "profile",
+      "label": "Профиль",
+      "table_name": "profiles",
+      "display_field": "title",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "string(100)"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "one_to_one",
+          "target": "author",
+          "back_populates": "profile"
+        }
+      ]
+    }
+  ]
+}

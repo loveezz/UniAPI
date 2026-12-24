@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="624" font-family="monospace" font-size="16">
+<polyline points="360,40 500,40 500,322 360,322" stroke="#5564af" fill="none"/>
+<text x="370" y="317" fill="#252a48">||--o{</text>
+<rect x="24" y="24" width="336" height="24" fill="#494cc2"/>
+<text x="34" y="41" fill="white">categories</text>
+<rect x="24" y="48" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="65" fill="#252a48">integer id PK</text>
+<rect x="24" y="72" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="89" fill="#252a48">string name UK</text>
+<rect x="24" y="96" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="113" fill="#252a48">text description</text>
+<rect x="24" y="120" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="137" fill="#252a48">datetime created_at</text>
+<rect x="24" y="184" width="336" height="24" fill="#494cc2"/>
+<text x="34" y="201" fill="white">products</text>
+<rect x="24" y="208" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="225" fill="#252a48">integer id PK</text>
+<rect x="24" y="232" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="249" fill="#252a48">string name</text>
+<rect x="24" y="256" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="273" fill="#252a48">decimal price</text>
+<rect x="24" y="280" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="297" fill="#252a48">enum status</text>
+<rect x="24" y="304" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="321" fill="#252a48">integer category_id FK</text>
+<rect x="24" y="328" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="345" fill="#252a48">datetime created_at</text>
+<rect x="24" y="392" width="336" height="24" fill="#494cc2"/>
+<text x="34" y="409" fill="white">users</text>
+<rect x="24" y="416" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="433" fill="#252a48">integer id PK</text>
+<rect x="24" y="440" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="457" fill="#252a48">string username UK</text>
+<rect x="24" y="464" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="481" fill="#252a48">string email UK</text>
+<rect x="24" y="488" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="505" fill="#252a48">string hashed_password</text>
+<rect x="24" y="512" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="529" fill="#252a48">enum role</text>
+<rect x="24" y="536" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="553" fill="#252a48">boolean is_active</text>
+<rect x="24" y="560" width="336" height="24" fill="#e8eafa"/>
+<text x="34" y="577" fill="#252a48">datetime created_at</text>
+</svg>

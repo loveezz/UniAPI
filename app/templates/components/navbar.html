@@ -1,0 +1,7 @@
+<aside>
+<a class="brand" href="/"><span class="logo">U</span>{{ d.project.name }}</a>
+<nav><a href="/" class="{{ 'current' if request.url.path=='/' }}">Обзор</a>
+<small>Таблицы</small>
+{% for item in menu %}<a class="{{ 'current' if item==e }}" href="/ui/{{ item.table_name }}{{ '' if allowed(user,item,'list') else '/new' }}">{{ item.label_plural }}</a>{% endfor %}
+</nav><footer><a href="/docs">Документация API ↗</a>
+{% if user %}<span>{{ user[d.auth.login_field] }}</span><button class="light" id="logout">Выйти</button>{% endif %}</footer></aside>

@@ -1,0 +1,782 @@
+{
+  "crud": [
+    "read",
+    "create",
+    "update",
+    "delete"
+  ],
+  "generation": {
+    "frontend": true,
+    "readme": true,
+    "git": true,
+    "er_diagram": true,
+    "auth_flowchart": true,
+    "tests": true
+  },
+  "project": {
+    "name": "Магазин",
+    "description": "Управление каталогом и учётными записями",
+    "base_url": "/api"
+  },
+  "theme": {
+    "primary_color": "#4F46E5",
+    "secondary_color": "#62697c",
+    "font_family": "Inter, Segoe UI, sans-serif",
+    "font_size_base": "16px",
+    "border_radius": "8px"
+  },
+  "entities": [
+    {
+      "crud": [
+        "list",
+        "detail",
+        "create",
+        "update",
+        "delete"
+      ],
+      "name": "category",
+      "table_name": "categories",
+      "label": "Категория",
+      "label_plural": "Категории",
+      "display_field": "name",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary_key": true,
+          "autoincrement": true,
+          "nullable": false,
+          "unique": false,
+          "default": null,
+          "label": "id",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        {
+          "name": "name",
+          "type": "string(100)",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": true,
+          "default": null,
+          "label": "Название",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": true,
+          "unique": false,
+          "default": null,
+          "label": "Описание",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": "now",
+          "label": "Создано",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        }
+      ],
+      "relationships": [
+        {
+          "name": null,
+          "target": "product",
+          "type": "one_to_many",
+          "back_populates": "category",
+          "foreign_key": "category_id"
+        }
+      ],
+      "is_auth_entity": false,
+      "owner_field": "",
+      "ui": {
+        "list_display": [
+          "id",
+          "name",
+          "description"
+        ],
+        "list_filters": [
+          "name"
+        ],
+        "search_fields": [
+          "name",
+          "description"
+        ],
+        "sort_fields": [
+          "name",
+          "created_at"
+        ],
+        "detail_fields": [
+          "id",
+          "name",
+          "description",
+          "created_at"
+        ]
+      },
+      "seed": [],
+      "class_name": "Category",
+      "account_table": false,
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primary_key": true,
+          "autoincrement": true,
+          "nullable": false,
+          "unique": false,
+          "default": null,
+          "label": "id",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        "name": {
+          "name": "name",
+          "type": "string(100)",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": true,
+          "default": null,
+          "label": "Название",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": true,
+          "unique": false,
+          "default": null,
+          "label": "Описание",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "datetime",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": "now",
+          "label": "Создано",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        }
+      },
+      "pk": "id",
+      "links": {
+        "products": {
+          "target": "Product",
+          "back": "category",
+          "many": true,
+          "secondary": "",
+          "fk": "Product.category_id"
+        }
+      },
+      "pages": [
+        "list",
+        "detail",
+        "create",
+        "edit"
+      ]
+    },
+    {
+      "crud": [
+        "list",
+        "detail",
+        "create",
+        "update",
+        "delete"
+      ],
+      "name": "product",
+      "table_name": "products",
+      "label": "Товар",
+      "label_plural": "Товары",
+      "display_field": "name",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary_key": true,
+          "autoincrement": true,
+          "nullable": false,
+          "unique": false,
+          "default": null,
+          "label": "id",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        {
+          "name": "name",
+          "type": "string(200)",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": null,
+          "label": "Название",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        {
+          "name": "price",
+          "type": "decimal(10,2)",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": null,
+          "label": "Цена",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "price > 0",
+          "enum_values": []
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": "active",
+          "label": "Статус",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": [
+            "active",
+            "inactive",
+            "archived"
+          ]
+        },
+        {
+          "name": "category_id",
+          "type": "integer",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": null,
+          "label": "Категория",
+          "hidden": false,
+          "foreign_key": "categories.id",
+          "check": "",
+          "enum_values": []
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": "now",
+          "label": "Создано",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        }
+      ],
+      "relationships": [
+        {
+          "name": null,
+          "target": "category",
+          "type": "many_to_one",
+          "back_populates": "products",
+          "foreign_key": null
+        }
+      ],
+      "is_auth_entity": false,
+      "owner_field": "",
+      "ui": {
+        "list_display": [
+          "id",
+          "name",
+          "price",
+          "status",
+          "category_id"
+        ],
+        "list_filters": [
+          "status",
+          "category_id"
+        ],
+        "search_fields": [
+          "name"
+        ],
+        "sort_fields": [
+          "name",
+          "price",
+          "created_at"
+        ],
+        "detail_fields": [
+          "id",
+          "name",
+          "price",
+          "status",
+          "category_id",
+          "created_at"
+        ]
+      },
+      "seed": [],
+      "class_name": "Product",
+      "account_table": false,
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primary_key": true,
+          "autoincrement": true,
+          "nullable": false,
+          "unique": false,
+          "default": null,
+          "label": "id",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        "name": {
+          "name": "name",
+          "type": "string(200)",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": null,
+          "label": "Название",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        "price": {
+          "name": "price",
+          "type": "decimal(10,2)",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": null,
+          "label": "Цена",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "price > 0",
+          "enum_values": []
+        },
+        "status": {
+          "name": "status",
+          "type": "enum",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": "active",
+          "label": "Статус",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": [
+            "active",
+            "inactive",
+            "archived"
+          ]
+        },
+        "category_id": {
+          "name": "category_id",
+          "type": "integer",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": null,
+          "label": "Категория",
+          "hidden": false,
+          "foreign_key": "categories.id",
+          "check": "",
+          "enum_values": []
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "datetime",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": "now",
+          "label": "Создано",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        }
+      },
+      "pk": "id",
+      "links": {
+        "category": {
+          "target": "Category",
+          "back": "products",
+          "many": false,
+          "secondary": "",
+          "fk": "Product.category_id"
+        }
+      },
+      "pages": [
+        "list",
+        "detail",
+        "create",
+        "edit"
+      ]
+    },
+    {
+      "crud": [
+        "list",
+        "detail",
+        "create",
+        "update",
+        "delete"
+      ],
+      "name": "user",
+      "table_name": "users",
+      "label": "Пользователь",
+      "label_plural": "Пользователи",
+      "display_field": "username",
+      "fields": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary_key": true,
+          "autoincrement": true,
+          "nullable": false,
+          "unique": false,
+          "default": null,
+          "label": "id",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        {
+          "name": "username",
+          "type": "string(50)",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": true,
+          "default": null,
+          "label": "Имя",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        {
+          "name": "email",
+          "type": "string(120)",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": true,
+          "default": null,
+          "label": "Почта",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        {
+          "name": "hashed_password",
+          "type": "string(255)",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": null,
+          "label": "hashed_password",
+          "hidden": true,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        {
+          "name": "role",
+          "type": "enum",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": "user",
+          "label": "Роль",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": [
+            "admin",
+            "user",
+            "moderator"
+          ]
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": true,
+          "label": "Активен",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": "now",
+          "label": "Создано",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        }
+      ],
+      "relationships": [],
+      "is_auth_entity": true,
+      "owner_field": "",
+      "ui": {
+        "list_display": [
+          "id",
+          "username",
+          "email",
+          "role",
+          "is_active",
+          "created_at"
+        ],
+        "list_filters": [],
+        "search_fields": [],
+        "sort_fields": [
+          "id",
+          "username",
+          "email",
+          "role",
+          "is_active",
+          "created_at"
+        ],
+        "detail_fields": [
+          "id",
+          "username",
+          "email",
+          "role",
+          "is_active",
+          "created_at"
+        ]
+      },
+      "seed": [],
+      "class_name": "User",
+      "account_table": true,
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primary_key": true,
+          "autoincrement": true,
+          "nullable": false,
+          "unique": false,
+          "default": null,
+          "label": "id",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        "username": {
+          "name": "username",
+          "type": "string(50)",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": true,
+          "default": null,
+          "label": "Имя",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        "email": {
+          "name": "email",
+          "type": "string(120)",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": true,
+          "default": null,
+          "label": "Почта",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        "hashed_password": {
+          "name": "hashed_password",
+          "type": "string(255)",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": null,
+          "label": "hashed_password",
+          "hidden": true,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        "role": {
+          "name": "role",
+          "type": "enum",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": "user",
+          "label": "Роль",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": [
+            "admin",
+            "user",
+            "moderator"
+          ]
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": true,
+          "label": "Активен",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "datetime",
+          "primary_key": false,
+          "autoincrement": false,
+          "nullable": false,
+          "unique": false,
+          "default": "now",
+          "label": "Создано",
+          "hidden": false,
+          "foreign_key": "",
+          "check": "",
+          "enum_values": []
+        }
+      },
+      "pk": "id",
+      "links": {},
+      "pages": [
+        "list",
+        "detail",
+        "create",
+        "edit"
+      ]
+    }
+  ],
+  "auth": {
+    "registration": true,
+    "enabled": true,
+    "entity": "user",
+    "login_field": "email",
+    "password_field": "hashed_password",
+    "roles": [
+      "admin",
+      "user",
+      "moderator"
+    ],
+    "permissions": {
+      "admin": [
+        "*"
+      ],
+      "user": [
+        "read",
+        "create_own"
+      ],
+      "moderator": [
+        "read",
+        "create",
+        "update",
+        "delete_own"
+      ]
+    }
+  },
+  "import": {
+    "supported_formats": [
+      "csv",
+      "json",
+      "xlsx"
+    ],
+    "batch_size": 1000,
+    "error_report": true
+  },
+  "backup": {
+    "directory": "backups",
+    "format": "sql",
+    "auto_backup_on_migrate": false
+  },
+  "er_diagram": {
+    "format": [
+      "mermaid",
+      "dot",
+      "png",
+      "svg"
+    ],
+    "output_dir": "docs"
+  },
+  "joins": {}
+}

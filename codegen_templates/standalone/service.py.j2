@@ -1,0 +1,45 @@
+{{ ('Операции с записями таблицы ' ~ e.table_name ~ '.')|py }}
+from typing import Any
+from fastapi import HTTPException
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.dependencies import auth,identity,permissions
+from app.catalog import entities
+from app.services.crud import authorize, values, fetch
+from app.models.{{ e.name }} import {{ e.class_name }}
+from app.schemas.{{ e.name }} import {{ e.class_name }}Create, {{ e.class_name }}Update
+
+resource=entities["{{ e.name }}"]
+{% if 'detail' in e.crud or 'update' in e.crud or 'delete' in e.crud %}
+async def get(db:AsyncSession,pk:int,user:Any,action:str="detail")->{{ e.class_name }}:
+    """Проверить права на выбранную запись."""
+    obj=await fetch(db,resource,pk)
+    authorize(user,resource,action,obj)
+    return obj
+{% endif %}
+{% if 'create' in e.crud %}
+async def create(db:AsyncSession,item:{{ e.class_name }}Create,user:Any)->{{ e.class_name }}:
+    """Создать запись в текущей транзакции."""
+    authorize(user,resource,"create")
+    data=await values(resource,item)
+{% if e.owner_field and d.auth.enabled %}
+    if "{{ e.owner_field }}" not in data or not {"*","create"}.intersection(permissions(user)):
+        data["{{ e.owner_field }}"]=identity(user)
+{% endif %}
+    obj={{ e.class_name }}(**data)
+    db.add(obj)
+    await db.flush()
+    return obj
+{% endif %}
+{% if 'update' in e.crud %}
+async def update(db:AsyncSession,pk:int,item:{{ e.class_name }}Update,user:Any)->{{ e.class_name }}:
+    """Обновить только явно переданные поля."""
+    obj=await get(db,pk,user,"update")
+    data=await values(resource,item)
+{% if e.owner_field %}
+    if "{{ e.owner_field }}" in data and not {"*","update"}.intersection(permissions(user)):
+        raise HTTPException(403)
+{% endif %}
+    for key,value in data.items():setattr(obj,key,value)
+    await db.flush()
+    return obj
+{% endif %}
